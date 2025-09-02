@@ -1,22 +1,5 @@
-// import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-// import Signup from './pages/Signup';
-// import Login from './pages/Login';
-// import NgoDashboard from './pages/NgoDashboard';
-// import DonorDashboard from './pages/DonorDashboard';
+import ResourceMatchFound from "./pages/CheckboxPage";
 
-// export default function App() {
-//   return (
-//     <Router>
-//       <Routes>
-//         <Route path="/" element={<Signup />} />
-//         <Route path="/login" element={<Login />} />
-//         <Route path="/ngo-dashboard" element={<NgoDashboard />} />
-//         <Route path="/donor-dashboard" element={<DonorDashboard />} />
-//         {/* other routes like /login, /dashboard */}
-//       </Routes>
-//     </Router>
-//   );
-// }
 import { Routes, Route, BrowserRouter, Navigate } from "react-router-dom";
 import AuthWrapper from "./components/AuthWrapper"; // Assuming you place AuthWrapper in a 'components' folder
 
@@ -50,7 +33,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Signup />} />
           <Route path="/login" element={<Login />} />
-          
+          <Route path="/checkbox-page" element={<ResourceMatchFound />} />
           {/* Protected Routes */}
           <Route 
             path="/ngo-dashboard" 

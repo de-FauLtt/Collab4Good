@@ -26,6 +26,7 @@ import {
 import C from '../C.png';
 import Unity from '../unity.jpg'
 import LogoutButton from '../components/LogoutButton';
+import { Link, useNavigate } from "react-router-dom";
 
 // =======================================
 // Main App Component
@@ -244,6 +245,14 @@ const SidebarItem = ({ icon: Icon, text, view, currentView, onClick }) => (
   );
 
   const AvailableResourcesPage = ({ setNgoDashboardView }) => {
+
+      const navigate = useNavigate();
+
+    const handleRequestResourceClick = () => {
+      // Navigate to the '/checkbox-page' route
+      navigate("/checkbox-page");
+    };
+
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCountry, setSelectedCountry] = useState('All');
     const countries = ['All', ...new Set(availableResources.map(resource => resource.country))];
@@ -259,14 +268,14 @@ const SidebarItem = ({ icon: Icon, text, view, currentView, onClick }) => (
         <h2 className="text-3xl font-bold text-gray-800 mb-4">Browse Available Resources</h2>
         <p className="text-gray-600 mb-6">Find resources shared by other NGOs in the network.</p>
         
-        <div className="flex space-x-4 mb-6">
+        {/* <div className="flex space-x-4 mb-6">
           <button
             onClick={() => setNgoDashboardView('dashboard')}
             className="py-2 px-6 rounded-full font-semibold transition-colors duration-200 bg-indigo-600 text-white shadow-md"
           >
             My Idle Resources
           </button>
-        </div>
+        </div> */}
 
         <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-6">
           <div className="relative flex-1">
@@ -307,7 +316,10 @@ const SidebarItem = ({ icon: Icon, text, view, currentView, onClick }) => (
                 <LucideMapPin size={16} />
                 <span>{resource.location}</span>
               </div>
-              <button className="mt-4 w-full py-2 px-4 bg-green-500 text-white font-bold rounded-full hover:bg-green-600 transition-colors duration-200">
+              <button
+                className="mt-4 w-full py-2 px-4 bg-green-500 text-white font-bold rounded-full hover:bg-green-600 transition-colors duration-200"
+                onClick={handleRequestResourceClick}
+              >
                 Request Resource
               </button>
             </div>
